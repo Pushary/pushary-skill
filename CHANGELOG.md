@@ -4,6 +4,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.12
+
+- `pushary-human-in-the-loop` skill 0.1.5, from 0.1.4: a REST ask can now return `status: "unavailable"`, meaning the question was sent but Pushary could not check whether the agent was stopped. The skill says not to act and not to ask again, and to poll the returned `pollUrl`. A poll of a question that was pending at a stop, or answered after it, says `cancelled` with `handoffAction: "stop"`. A poll that returns 503 with `Retry-After` changed nothing.
+
 ### 0.2.11
 
 - `pushary-human-in-the-loop` skill 0.1.4, from 0.1.3: the skill no longer says a REST ask that returns `status: "stopped"` sent nothing. A stop that lands after the question was sent closes that question. Either way no question is left to poll, and the agent stops the task as before.
@@ -29,6 +33,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 - `pushary-human-in-the-loop` skill 0.1.2, from 0.1.0: MCP calls wait at most 48 seconds and REST waits 55; an agent runs setup in the background and keeps it running while the phone pairs.
 
 ## Codex plugin
+
+### 0.1.11
+
+- `pushary-human-in-the-loop` skill 0.1.5, from 0.1.4: a REST ask can now return `status: "unavailable"`, meaning the question was sent but Pushary could not check whether the agent was stopped. The skill says not to act and not to ask again, and to poll the returned `pollUrl`. A poll of a question that was pending at a stop, or answered after it, says `cancelled` with `handoffAction: "stop"`. A poll that returns 503 with `Retry-After` changed nothing.
 
 ### 0.1.10
 
