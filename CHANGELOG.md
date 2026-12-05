@@ -4,6 +4,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.13
+
+- `pushary-human-in-the-loop` skill 0.1.6, from 0.1.5: a decision callback is checked with `verifyTimestampedWebhookSignature` on the `Pushary-Signature` header, which refuses a replayed callback, instead of `verifyWebhookSignature`.
+
 ### 0.2.12
 
 - `pushary-human-in-the-loop` skill 0.1.5, from 0.1.4: a REST ask can now return `status: "unavailable"`, meaning the question was sent but Pushary could not check whether the agent was stopped. The skill says not to act and not to ask again, and to poll the returned `pollUrl`. A poll of a question that was pending at a stop, or answered after it, says `cancelled` with `handoffAction: "stop"`. A poll that returns 503 with `Retry-After` changed nothing.
@@ -33,6 +37,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 - `pushary-human-in-the-loop` skill 0.1.2, from 0.1.0: MCP calls wait at most 48 seconds and REST waits 55; an agent runs setup in the background and keeps it running while the phone pairs.
 
 ## Codex plugin
+
+### 0.1.12
+
+- `pushary-human-in-the-loop` skill 0.1.6, from 0.1.5: a decision callback is checked with `verifyTimestampedWebhookSignature` on the `Pushary-Signature` header, which refuses a replayed callback, instead of `verifyWebhookSignature`.
 
 ### 0.1.11
 

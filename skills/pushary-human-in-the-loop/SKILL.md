@@ -1,6 +1,6 @@
 ---
 name: pushary-human-in-the-loop
-version: 0.1.5
+version: 0.1.6
 description: Design and build a human-in-the-loop (HITL) approval step into an AI agent or an agent product. Use this skill when you are writing or changing agent code and need to decide which actions should ask a human first, who answers, which question type to use, how long to wait and what happens when nobody answers, or when you are adding approval to LangGraph, the Vercel AI SDK, the OpenAI Agents SDK, Mastra, CrewAI, Pydantic AI, an MCP client or a REST backend. Explains what framework pauses such as LangGraph interrupt() do and do not do, and how to ask a human for approval by push notification on their phone with Pushary and get the answer back. Use it for requests such as add an approval step to my agent, require human sign-off before this tool runs, add human review to my LangGraph graph, or let my users approve what my agent does. For an agent that already has the Pushary tools and needs to ask its own user now, use the pushary skill instead.
 metadata:
   hermes:
@@ -155,7 +155,7 @@ if decision["approved"]:
 
 Show `universalLink` to that user as a button or QR code. It expires after 24 hours, so store that they connected, not the link. They install the free Pushary app and never sign up or pay. `enroll` needs a full-access key on your server. Give the agent runtime a runtime or user-bound key.
 
-`ask` waits up to 55 seconds. `approved` is true only for an answered `confirm` with yes. For `select` and `input` it only means answered, so read `value`. The decision stays answerable for 1 hour by default. Save `decisionId` and read it later with `decisions.get`, or pass `callbackUrl` and check the signed webhook with `verifyWebhookSignature`. To test without a phone, use a sandbox key: https://pushary.com/docs/agents/embed-testing.
+`ask` waits up to 55 seconds. `approved` is true only for an answered `confirm` with yes. For `select` and `input` it only means answered, so read `value`. The decision stays answerable for 1 hour by default. Save `decisionId` and read it later with `decisions.get`, or pass `callbackUrl` and check the signed webhook's `Pushary-Signature` header with `verifyTimestampedWebhookSignature` (`@pushary/server` 2.10.0), which refuses a replayed callback. To test without a phone, use a sandbox key: https://pushary.com/docs/agents/embed-testing.
 
 ### Framework adapters
 
