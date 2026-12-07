@@ -62,7 +62,7 @@ Replace `pk_xxx.xxx` with the user's key.
 
 Call `send_notification` with a short title and body. The user should get a push within a
 few seconds. If nothing arrives, they have not paired a device yet: send them to
-https://pushary.com/dashboard/agent/settings to connect their phone or browser.
+https://pushary.com/dashboard/agent/connections to connect their phone or Slack.
 
 ## Notes for clients that cannot send headers
 
