@@ -12,11 +12,14 @@ Use only this fictional estimate: DEMO-42, revision 1, thermostat replacement,
 USD 185 total, USD 150 owner review threshold. Work only in this task.
 
 When the review runs, ask me through Pushary whether to mark this revision
-ready for owner follow-up. Use ask_user with type "confirm". Include the ID,
-revision, currency and total in the question. Use the actual host name and
-" - Estimate review" for agentName. If the same decision is already open in
-the host, keep its existing prompt. If Pushary returns pending, use its
-original correlation ID and follow its handoff or wait instructions.
+ready for owner follow-up. Use ask_user with type "confirm" and openForMinutes
+1440, so I can answer for 24 hours. Include the ID, revision, currency and
+total in the question. Use agentName "ChatGPT Dots - Estimate review" in Dots
+or "Claude Duet - Estimate review" in Duet. Save the correlationId Pushary
+returns in this task. If the same decision is already open in the host, keep
+its existing prompt. If Pushary returns pending, use that saved correlation ID
+and follow its handoff or wait instructions. On a later run, read the answer
+with wait_for_answer and the saved ID, or with list_questions.
 
 Record "ready for owner follow-up" only for an answered yes, "needs changes"
 for no, or "held" if there is no answer. Include the ID and revision. Leave
