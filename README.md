@@ -105,7 +105,7 @@ Pushary is an [MCP server](https://modelcontextprotocol.io/) that connects your 
 
 ---
 
-**Too many Claude Code notifications?** [Compare three sessions](examples/three-sessions/README.md) with your current setup. Count stale alerts and check which folder changed. You can start without a Pushary account.
+Three Claude Code tabs are open. Your phone buzzes. [Can you tell which tab needs you?](examples/three-sessions/README.md) Try it with your usual setup. No Pushary account needed.
 
 ## Personal setup: phone first
 
