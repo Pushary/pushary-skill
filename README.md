@@ -105,6 +105,8 @@ Pushary is an [MCP server](https://modelcontextprotocol.io/) that connects your 
 
 ---
 
+**Too many Claude Code notifications?** [Compare three sessions](examples/three-sessions/README.md) with your current setup. Count stale alerts and check which folder changed. You can start without a Pushary account.
+
 ## Personal setup: phone first
 
 Run the pairing setup in your agent's terminal:
