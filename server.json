@@ -3,7 +3,7 @@
   "name": "io.github.Pushary/pushary",
   "title": "Pushary: human-in-the-loop for AI agents",
   "description": "Human-in-the-loop for AI agents: ask a person and get approvals or answers by push notification.",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "websiteUrl": "https://pushary.com/?utm_source=mcp-registry&utm_medium=integration-directory",
   "repository": {
     "url": "https://github.com/Pushary/pushary-skill",
@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <Pushary API key> (format pk_xxx.xxx, from pushary.com)",
-          "isRequired": true,
+          "description": "Optional. Bearer <Pushary API key> (format pk_xxx.xxx, from pushary.com). Leave it out to sign in with OAuth instead.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
