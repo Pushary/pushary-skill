@@ -2,6 +2,20 @@
 
 Pushary is a hosted remote MCP server. There is nothing to clone, build, or run locally.
 
+## If you cannot run commands
+
+In Claude.ai, Claude Desktop chat, Cowork or ChatGPT, connect Pushary instead of installing it. No API key is needed:
+
+- Claude: open https://claude.ai/directory/pushary, choose Connect and sign in to Pushary.
+- ChatGPT: install the Pushary plugin, as described at https://pushary.com/docs/agents/guides/chatgpt.
+- Any other MCP client with OAuth: add `https://pushary.com/api/mcp/mcp` and sign in.
+
+The user also installs the Pushary phone app from https://pushary.com/download and signs in with the same account.
+
+## On a Mac or Windows PC, the app needs no terminal
+
+The Pushary app for Mac (`brew install --cask pushary/tap/pushary`) or Windows (https://pushary.com/download#windows) connects the agents it finds on its own and needs no Node.
+
 ## If you can run shell commands, do this instead
 
 One command, and it needs no account and no API key up front:

@@ -4,6 +4,14 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.15
+
+- `pushary` skill 0.14.1, from 0.14.0: the Mac branch points to Branch 4 for the command line, which Branch 3 became when the Windows app branch was added.
+
+### 0.2.14
+
+- `pushary` skill 0.14.0, from 0.13.7: on Windows it offers the Pushary Windows app before the terminal and recognises an installed one. A client with no shell, such as Claude.ai, ChatGPT or Cowork, is sent to its connector. With no Pushary tools, the agent offers setup once in the chat at a moment that needs the user, and never installs without a yes. Plans lists Agent, Agent Pro, Team, Partner and the student offer. The Windows island is an answer surface.
+
 ### 0.2.13
 
 - `pushary-human-in-the-loop` skill 0.1.6, from 0.1.5: a decision callback is checked with `verifyTimestampedWebhookSignature` on the `Pushary-Signature` header, which refuses a replayed callback, instead of `verifyWebhookSignature`.
@@ -37,6 +45,14 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 - `pushary-human-in-the-loop` skill 0.1.2, from 0.1.0: MCP calls wait at most 48 seconds and REST waits 55; an agent runs setup in the background and keeps it running while the phone pairs.
 
 ## Codex plugin
+
+### 0.1.15
+
+- `pushary` skill 0.14.1, from 0.14.0: the Mac branch points to Branch 4 for the command line, which Branch 3 became when the Windows app branch was added.
+
+### 0.1.14
+
+- `pushary` skill 0.14.0, from 0.13.7: on Windows it offers the Pushary Windows app before the terminal and recognises an installed one. A client with no shell, such as Claude.ai, ChatGPT or Cowork, is sent to its connector. With no Pushary tools, the agent offers setup once in the chat at a moment that needs the user, and never installs without a yes. Plans lists Agent, Agent Pro, Team, Partner and the student offer. The Windows island is an answer surface.
 
 ### 0.1.13
 
