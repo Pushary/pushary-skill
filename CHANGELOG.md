@@ -38,6 +38,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.13
+
+- `pushary-cowork` skill 0.7.2, from 0.7.1: standing instructions go under Settings > Your Claude > Instructions, where Claude moved them, with Settings > Cowork > Global instructions named for older Claude apps.
+
 ### 0.1.12
 
 - `pushary-human-in-the-loop` skill 0.1.6, from 0.1.5: a decision callback is checked with `verifyTimestampedWebhookSignature` on the `Pushary-Signature` header, which refuses a replayed callback, instead of `verifyWebhookSignature`.
