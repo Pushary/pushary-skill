@@ -36,5 +36,5 @@ considered shipped. If we cannot accept a change, we explain why on the PR.
 
 ## Security
 
-Report vulnerabilities privately to aadil@pushary.com instead of opening a public
+Report vulnerabilities privately to security@pushary.com instead of opening a public
 issue. If this repository has a SECURITY.md, follow its disclosure guidance.
