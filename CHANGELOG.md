@@ -62,6 +62,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.20
+
+- `pushary-chatgpt` skill 0.3.3, from 0.3.2: no progress pushes such as "checking" or a new ETA, and questions the user can answer with one tap (`confirm` or `select`), not `input` asking them to read their screen.
+
 ### 0.1.19
 
 - `pushary` skill 0.14.5, from 0.14.4: the night rule for taking the safe default now says it also needs no reply with `handoffAction: "stop"`, matching the guidance Pushary sends with `personNight`.
