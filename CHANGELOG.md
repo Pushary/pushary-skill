@@ -4,6 +4,18 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.19
+
+- `pushary` skill 0.14.5, from 0.14.4: the night rule for taking the safe default now says it also needs no reply with `handoffAction: "stop"`, matching the guidance Pushary sends with `personNight`.
+
+### 0.2.18
+
+- `pushary` skill 0.14.4, from 0.14.3: when the agent takes the safe default during the person's night, it first closes the question with `cancel_question`, so the question no longer waits for them in the morning. A reply with `handoffAction: "stop"` means stop. If `cancelledByThisCall` is not true it waits once with `wait_for_answer` and follows the answer, and a question still pending means no default.
+
+### 0.2.17
+
+- `pushary` skill 0.14.3, from 0.14.2: when an `ask_user` reply or a `schedule_reminder` result carries `personNight`, it is night for the person and they are likely asleep. The agent does not try to wake them: it works on something else, takes the safe default and lists it, or stops with a short note, and tells them when their night ends.
+
 ### 0.2.16
 
 - `pushary` skill 0.14.2, from 0.14.1: `ask_user` takes PDFs, recordings and a video uploaded with `prepare_attachment`, and links written as https URLs or [label](https://...) open when tapped.
@@ -49,6 +61,18 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 - `pushary-human-in-the-loop` skill 0.1.2, from 0.1.0: MCP calls wait at most 48 seconds and REST waits 55; an agent runs setup in the background and keeps it running while the phone pairs.
 
 ## Codex plugin
+
+### 0.1.19
+
+- `pushary` skill 0.14.5, from 0.14.4: the night rule for taking the safe default now says it also needs no reply with `handoffAction: "stop"`, matching the guidance Pushary sends with `personNight`.
+
+### 0.1.18
+
+- `pushary` skill 0.14.4, from 0.14.3: when the agent takes the safe default during the person's night, it first closes the question with `cancel_question`, so the question no longer waits for them in the morning. A reply with `handoffAction: "stop"` means stop. If `cancelledByThisCall` is not true it waits once with `wait_for_answer` and follows the answer, and a question still pending means no default.
+
+### 0.1.17
+
+- `pushary` skill 0.14.3, from 0.14.2: when an `ask_user` reply or a `schedule_reminder` result carries `personNight`, it is night for the person and they are likely asleep. The agent does not try to wake them: it works on something else, takes the safe default and lists it, or stops with a short note, and tells them when their night ends.
 
 ### 0.1.16
 
