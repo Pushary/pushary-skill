@@ -62,6 +62,11 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.22
+
+- `pushary-chatgpt` skill 0.3.5, from 0.3.4: the one second check after the user changes topic is the one exception to keep waiting, the question stays open on the phone and is checked again whenever the user says the phrase, and a request that needs a new question cancels this one first.
+- `pushary-cowork` skill 0.7.4, from 0.7.3: the same in Cowork.
+
 ### 0.1.21
 
 - `pushary-chatgpt` skill 0.3.4, from 0.3.3: while a question is pending, the agent tells the user once to come back and say "check my Pushary answer", the phrase the phone app also shows, and asks no other question until this one is answered or closed. If the user says something else on their next turn, it checks for the answer once, for one second, then carries on.
