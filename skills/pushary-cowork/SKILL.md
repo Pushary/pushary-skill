@@ -1,6 +1,6 @@
 ---
 name: pushary-cowork
-version: 0.7.2
+version: 0.7.3
 description: Use Pushary in Claude Chat, Cowork, or Claude Code when the user asks for phone updates, a missing decision blocks work, an action needs approval outside existing authorization, or meaningful unattended work finishes or fails. Send task updates and confirm, choice, or text questions to the user's connected devices, then read the returned answer and handoff. Requires the Pushary connector and a paid Pushary account. This skill does not install native permission hooks.
 metadata:
   tags: notifications, push, mcp, human-in-the-loop, cowork, claude, alerts, approvals
@@ -33,7 +33,7 @@ The connector carries only the updates and questions you send. Once your turn en
 When a specific unresolved decision is needed before you can finish, ask it before you stop:
 
 1. Call `ask_user` with the decision, such as "Which of these two drafts should I publish?".
-2. While it is pending, keep waiting with `wait_for_answer`, then follow its handoff. A question from this connector closes 10 minutes after it is sent; most answers arrive within a minute.
+2. While it is pending, keep waiting with `wait_for_answer`, then follow its handoff. A question from this connector closes 10 minutes after it is sent; most answers arrive within a minute. Your turn may end first, so tell the user once, in one line: "After you answer on your phone, come back here and say 'check my Pushary answer'." When they say it, call `wait_for_answer` with that `correlationId` first. If they say something else on their next turn and you have not yet received the answer, first call `wait_for_answer` once with that `correlationId` and `timeoutMs: 1000`; if it is still pending, carry on with what they said. Do not ask another question until this one is answered or closed.
 3. Act on the answer in this same session. If it closes unanswered, that is not approval: ask in the chat instead.
 
 Do not create a question just to keep the turn alive or ask for optional feedback after every result. Once this turn ends, the user must send follow-up work in Claude.

@@ -1,6 +1,6 @@
 ---
 name: pushary-chatgpt
-version: 0.3.3
+version: 0.3.4
 description: Reach the user on their phone through Pushary while ChatGPT or Codex works on a task. Use it to get a plan approved before starting, to ask before a step the user has not approved, and to send one summary when the work is done or fails. Use for requests such as get my approval on my phone first, ask me on my phone before anything you can't undo, I'm stepping away, ping me when it's done, send me a summary, or remind me later. Honor approvals the user already gave and follow the server's delivery policy.
 metadata:
   tags: planning, approvals, human-in-the-loop, notifications, push, chatgpt, codex
@@ -90,7 +90,7 @@ Read `answered`, `status` and `handoffAction` (falling back to `nextAction`) on 
 
 When you are connected by signing in to Pushary, as in ChatGPT, a question stays open for 10 minutes. Only `pending` is live. `expired`, `cancelled`, `missing` and `unavailable` are not new timeouts. An expired question was not answered: do not take the step it asked about, and follow `nextAction`, which asks you to put the question to the user in this chat instead. Silence is never consent. A `select` or `input` answer containing "yes" is the answer's data, not approval of some other action.
 
-If your reply has to end while a question is still pending, say so plainly: the question is on their phone, and when they have answered they can tell you here to continue. On the next turn, call `wait_for_answer` with that `correlationId` before anything else. Never claim that an answer on the phone restarts a reply that has already ended.
+Your reply may end before the answer arrives. So while a question is pending, tell the user once, in one line: "After you answer on your phone, come back here and say 'check my Pushary answer'." The Pushary phone app tells them to say the same thing. When they say it, call `wait_for_answer` with that `correlationId` before anything else. If they say something else on their next turn and you have not yet received the answer, first call `wait_for_answer` once with that `correlationId` and `timeoutMs: 1000`; if it is still pending, carry on with what they said. Do not ask another question until this one is answered or closed. Never claim that an answer on the phone restarts a reply that has already ended.
 
 If the user answers in chat instead, and the question is still live on the phone, call `cancel_question` before acting. If cancellation returns `handoffAction: "stop"`, stop. If it returns `cancelled: false`, call `wait_for_answer` once for one second and honor whichever answer won.
 

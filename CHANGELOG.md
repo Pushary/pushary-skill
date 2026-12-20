@@ -62,6 +62,11 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.21
+
+- `pushary-chatgpt` skill 0.3.4, from 0.3.3: while a question is pending, the agent tells the user once to come back and say "check my Pushary answer", the phrase the phone app also shows, and asks no other question until this one is answered or closed. If the user says something else on their next turn, it checks for the answer once, for one second, then carries on.
+- `pushary-cowork` skill 0.7.3, from 0.7.2: the same line and the same one second check in Cowork.
+
 ### 0.1.20
 
 - `pushary-chatgpt` skill 0.3.3, from 0.3.2: no progress pushes such as "checking" or a new ETA, and questions the user can answer with one tap (`confirm` or `select`), not `input` asking them to read their screen.
