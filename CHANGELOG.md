@@ -62,6 +62,11 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.23
+
+- `pushary-chatgpt` skill 0.3.6, from 0.3.5: when a Pushary reply (`ask_user`, `wait_for_answer` or `list_questions`) says `requesterMayAnswer: false`, the agent tells the user "This went to the approvers to answer. Come back later and say 'check my Pushary answer' to see if they have.", naming `routedTo` when given, and never tells them to answer or approve that question on their phone or in Pushary. It never cancels that question or acts on an answer given in chat, and a new question waits until it closes. When it expires, the agent asks once more through `ask_user` with `openForMinutes`, so it goes back to the approvers, instead of asking in the chat, acts on that answer if it comes back answered, and otherwise stops asking: it tells the user the question closed before the approvers answered and nothing was approved if it expired, was cancelled or is missing, or that Pushary could not read it if it is unavailable; it never re-asks a re-ask. A routed reply with status `notified` or `terminal` also stays live. A routed question that reaches no phone or runs under Alert only (`notify_only`) stays with the approvers too, and the agent never shows `answerUrl` for any routed question.
+- `pushary-cowork` skill 0.7.5, from 0.7.4: the same in Cowork, apart from the ChatGPT-only rules for a question that reached no phone and for `answerUrl`. Cowork plugin 0.2.10 carries it; the copy the CLI bundles ships with the next CLI release.
+
 ### 0.1.22
 
 - `pushary-chatgpt` skill 0.3.5, from 0.3.4: the one second check after the user changes topic is the one exception to keep waiting, the question stays open on the phone and is checked again whenever the user says the phrase, and a request that needs a new question cancels this one first.
