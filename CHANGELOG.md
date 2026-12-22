@@ -4,6 +4,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.23
+
+- A failed call from the Agent tool also closes its phone question, the same as other failed tool calls.
+
 ### 0.2.22
 
 - On Claude Code 2.1.239 and later, a tool call that starts and then fails closes its phone question and shows as failed in your activity, the same as a call that finishes.
