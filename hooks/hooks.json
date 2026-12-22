@@ -201,6 +201,18 @@
           }
         ]
       }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y -p @pushary/agent-hooks@latest pushary-skill-shell-hook",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

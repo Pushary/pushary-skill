@@ -4,6 +4,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.20
+
+- On Claude Code 2.1.332 and later, the kill switch and your deny rules also stop the shell commands a skill runs while it loads.
+
 ### 0.2.19
 
 - `pushary` skill 0.14.5, from 0.14.4: the night rule for taking the safe default now says it also needs no reply with `handoffAction: "stop"`, matching the guidance Pushary sends with `personNight`.
