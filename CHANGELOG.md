@@ -4,6 +4,15 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.22
+
+- On Claude Code 2.1.239 and later, a tool call that starts and then fails closes its phone question and shows as failed in your activity, the same as a call that finishes.
+
+### 0.2.21
+
+- The kill switch and your deny rules also stop `WebSearch` before it runs, as they already stop `WebFetch`. Nothing new is asked.
+- Subagent calls are mirrored to the phone under the `Agent` name Claude Code now uses, as well as the older `Task`.
+
 ### 0.2.20
 
 - On Claude Code 2.1.332 and later, the kill switch and your deny rules also stop the shell commands a skill runs while it loads.

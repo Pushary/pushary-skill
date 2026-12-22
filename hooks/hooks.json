@@ -22,7 +22,7 @@
         ]
       },
       {
-        "matcher": "^(WebFetch|Task|Agent)$",
+        "matcher": "^(WebFetch|WebSearch|Task|Agent)$",
         "hooks": [
           {
             "type": "command",
@@ -33,6 +33,18 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|PowerShell|Monitor|TodoWrite|Task|Agent|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y -p @pushary/agent-hooks@latest pushary-post-hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
       {
         "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|PowerShell|Monitor|TodoWrite|Task|WebFetch|WebSearch",
         "hooks": [
