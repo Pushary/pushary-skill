@@ -34,7 +34,7 @@
 ## Questions this answers
 
 - **How do I approve Claude Code from my phone?** Run `npx -y pushary@latest setup`. Claude Code's permission requests then arrive as a push with Approve and Deny. Codex, Cursor, Gemini CLI and OpenCode work the same way.
-- **Can my AI agent call my phone when it needs an approval?** Yes, on any paid plan. Turn on calls and confirm your number. If you haven't answered the push after a minute (you can change that), Pushary calls, reads the request and sends your spoken answer back to the agent. Calls work for Claude Code, Codex, Gemini CLI, Hermes and [other agents](https://pushary.com/docs/agents/phone-calls?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-skill), not yet Cursor, VS Code, OpenCode, OpenClaw or OpenHands.
+- **Can my AI agent call my phone when it needs an approval?** Yes, on Agent, Agent Pro and Team. Turn on calls and confirm your number. If you haven't answered the push after a minute (you can change that), Pushary calls, reads the request and sends your spoken answer back to the agent. Calls work for Claude Code, Codex, Gemini CLI, Hermes and [other agents](https://pushary.com/docs/agents/phone-calls?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-skill), not yet Cursor, VS Code, OpenCode, OpenClaw or OpenHands.
 - **How do I get a notification when Codex finishes?** After setup, the agent sends a push when a long task finishes or fails, with what changed and the error.
 - **What happens if I don't answer?** Silence never approves anything, unless you chose auto-approve as a rule's timeout action. Your rule decides the rest: deny it, hand it back to the agent's own prompt, or hold it for your phone as long as the agent's hook allows.
 - **Is it free?** The skill is MIT. Phone delivery needs a Pushary plan, from $9.99 a month on the web. New customers start with a 3-day trial, card required.
@@ -84,8 +84,8 @@ Each plan starts with a 3-day trial for new customers. During the trial, Agent, 
 | Plan | Price | What you get |
 | --- | --- | --- |
 | [Agent](https://pushary.com/pricing?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) | $9.99 a month | One person and every AI agent they run. Approve, deny or answer from your phone or Mac. 10 call minutes a month. |
-| [Agent Pro](https://pushary.com/pricing?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) | $19.99 a month | Everything in Agent, plus unlimited notifications, budgets and priority support. 20 call minutes a month. |
-| [Team](https://pushary.com/teams?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) | $59 a month for 5 people, $12 for each extra person | Each person gets their own agent’s questions. On supported hooks, route a step such as a production deploy to the teammate who approves it. See who answered in the shared record. Includes export and 60 shared call minutes a month. |
+| [Agent Pro](https://pushary.com/pricing?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) | $19.99 a month | Everything in Agent, plus unlimited notifications, budgets, CSV or JSON export and priority support. 20 call minutes a month. |
+| [Team](https://pushary.com/teams?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) | $59 a month for 5 people, $12 for each extra person | Each person gets their own agent’s questions. On supported hooks, route a step such as a production deploy to the teammate who approves it. See who answered in the shared record. Includes everything in Agent Pro and 60 shared call minutes a month. |
 
 Missed the push? Pushary can call you, by default within a minute of the push, and read the request. You approve it, say no or tell the agent what to do. Calls need a confirmed phone number and work in English, German, French and Dutch. Calls cover Claude Code, Codex, Gemini CLI, Hermes and the other agents listed on the calls page, not yet Cursor, VS Code, OpenCode or OpenClaw. [Phone calls](https://pushary.com/calls?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme) · [How calls work](https://pushary.com/docs/agents/phone-calls?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=readme)
 
@@ -173,7 +173,7 @@ To test the route, pick a disposable repository and send its push requests to a 
 What a routing rule doesn't do:
 
 - It doesn't lock the terminal. If nobody answers in time, the person running the agent can still approve at the agent's own prompt, and that yes isn't recorded.
-- The phone can only deny risky steps such as a force push or `rm -r`. Approve those in the dashboard.
+- The lock screen only offers deny for a risky step such as a force push or `rm -r`. The Pushary app, 1.0.66 or later, can approve it after Face ID, a fingerprint or the phone's passcode, unless an owner or admin turned on **Risky steps need the keyboard**. Then approve it at the computer the agent runs on.
 - It needs a second person. Routing starts once someone else joins the workspace.
 
 Team is $59 a month for 5 people, plus $12 for each extra person. [How a routing rule works, step by step](https://pushary.com/blog/route-claude-code-permission-prompt-to-team-lead?utm_source=github&utm_medium=oss-skill&utm_campaign=pushary-skill&utm_content=team-setup).
@@ -203,7 +203,7 @@ For a client that needs manual MCP configuration, obtain your key in the Pushary
 }
 ```
 
-Keep the key private. Install the skill with `npx skills add Pushary/pushary-skill` if the client supports skills.sh. Manual MCP provides cooperative questions and notifications; enforced approvals require the supported host hooks/runtime integration.
+Keep the key private. Install the skill with `npx skills add Pushary/pushary-skill --skill pushary` if the client supports skills.sh. Manual MCP provides cooperative questions and notifications; enforced approvals require the supported host hooks/runtime integration.
 
 Claude Code users can alternatively install this repository as a plugin:
 

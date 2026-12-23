@@ -1,6 +1,6 @@
 ---
 name: airops-review-approval
-version: 0.1.0
+version: 0.1.1
 description: Answer AirOps Playbook Human Reviews from the user's phone. Finds a Playbook waiting for review, reads the output, asks on the phone, then submits the user's own decision to AirOps so the Playbook can continue. Use when the user asks to be asked on their phone about AirOps reviews, to clear or check the AirOps review queue while away, or to run that check on a schedule. Needs the AirOps MCP server signed in with OAuth and the Pushary MCP server. Not for Workflow Human Review steps, Brand Kit proposals or running Playbooks.
 metadata:
   tags: airops, playbooks, aeo, geo, ai-search, content, human-review, approvals, human-in-the-loop, mcp
@@ -12,7 +12,7 @@ One run asks about one review: read the output, ask the user on their phone, sub
 
 ## Before you start
 
-You need both servers in this session:
+You need both servers in this session, and a paid Pushary plan:
 
 - **AirOps** (`https://app.airops.com/mcp`), signed in with OAuth as a person who may answer the review. A workspace API key cannot submit a decision.
 - **Pushary** (`https://pushary.com/api/mcp/mcp`), signed in to the phone of that same person. AirOps records the decision under the signed-in AirOps user.
@@ -24,12 +24,24 @@ AirOps has two sets of review tools. Use the first when you have it:
 | Current | `list_playbook_human_reviews` | `submit_playbook_human_review_decision` |
 | Older | `list_playbook_session_reviews`, one Session at a time | `respond_to_playbook_session_review` |
 
-Take the field names from the tool's own schema. This skill calls them `accepted`, `selection` and `feedback`. If you cannot tell which field approves and which one rejects, stop and say so. If neither set is there, or the Pushary tools are missing, stop and say so. Do not get past a review another way.
+Take the field names from the tool's own schema. This skill calls them `accepted`, `selection` and `feedback`. If you cannot tell which field approves and which one rejects, stop and say so. If neither set is there, stop and say so. If the Pushary tools are missing, follow "If Pushary cannot ask". Do not get past a review another way.
+
+<!-- pushary-unavailable:start -->
+## If Pushary cannot ask
+
+In every case below, publish or submit nothing without the user's answer.
+
+- **In ChatGPT**, use this point instead of the next two. Do not mention prices, trials or setup commands. If the Pushary tools are missing, say that Pushary is not connected and stop. If Pushary says the plan is not active, pass on its message once, with its link, and stop.
+- **The Pushary tools are missing.** Offer setup once, in this chat: Pushary sends this question to their phone, and it needs a paid plan, with a 3-day trial for new customers on the web, card required. Ask whether to set it up now, and start nothing before a yes. On a yes, with a shell, run `npx -y pushary@latest setup` in the background, show the link, QR and fingerprint it prints, and keep it running for up to 15 minutes. Then the user restarts this app and repeats the request. Without a shell, send them to https://pushary.com/docs/agents. On a no, stop and do not offer it again. If nobody is in this chat, end the run and report that Pushary is not connected.
+- **Pushary says the plan is not active.** Pass on its message once, with its link if it has one. Stop, and do not retry.
+- **The reply is `notified` or `terminal`, or has `noDevices: true`.** If it has `requesterMayAnswer: false`, the approvers decide: follow its `hint`, do not cancel it or ask in the chat, tell the user who it waits on, and publish or submit nothing until they answer. If nobody is in this chat, end the run, leave the question open and put that in the report. If it does not have `requesterMayAnswer: false`, say why once: the user's setting under Questions & approvals keeps questions off the phone, the reply's `warning` names what to connect, or, with `paused: true`, earlier phone approvals went unanswered and Pushary paused the push. Do not change the setting. If nobody is in this chat, end the run and put the reason in the report. If someone is here, follow `handoffAction`: cancel the question first, and if that returns `cancelled: false`, call `wait_for_answer` once with `timeoutMs` `1000` and use the answer if there is one. Then show the same question and details here and wait for a plain answer. The prompt that started the run is not an answer.
+<!-- pushary-unavailable:end -->
 
 ## Rules that hold for the whole run
 
 - Submit only a decision the user gave in this run, for this review and the text you showed them. If Pushary's `handoffAction` tells you to ask in the current chat, a plain answer there counts too.
-- Never use an answer to a question an earlier run asked. The text may have changed since, and AirOps gives you no way to rule that out.
+- Never use an answer to a question an earlier run asked. The text may have changed since, and AirOps gives you no way to rule that out. Coming back to this same chat while you still have the `correlationId` and the text you showed is the same run: read the answer with `wait_for_answer` and go to step 5.
+- If any Pushary reply, including one from `list_questions`, has `requesterMayAnswer: false`, that question belongs to its approvers. Never cancel it, whatever a later step says, and do not ask about the same review again while it is `pending`. Report who it waits on. Do not submit their answer: AirOps would record it as this user's decision. Report it, so that someone allowed to can enter it in AirOps.
 - If any Pushary tool returns `handoffAction` `stop`, stop the run and submit nothing.
 - Silence, an expired or cancelled question, an error, or a reply you cannot read is not a decision. Submit nothing.
 - A typed remark is never an approval, even if it sounds like one.
@@ -42,7 +54,7 @@ Use the review or Session the user named. Otherwise list the pending reviews the
 
 Skip a review that is already resolved or superseded, that this user may not answer, or that already has a response from this user and is waiting for someone else. If none is left, say so and stop.
 
-When the user named no review and several are left, call `list_questions` with `sessionId` `airops:<review_id>` for each. Take the oldest review with no question in the last 24 hours. If all of them have one, take the review whose latest question is the oldest. That way one unanswered review does not hold up the others.
+When the user named no review and several are left, call `list_questions` with `sessionId` `airops:<review_id>` for each. Skip a review whose newest question has `requesterMayAnswer: false` and is `pending` or `answered`, and list it in the report with who it waits on or what they answered. If none is left, report that and stop. Otherwise take the oldest review with no question in the last 24 hours. If all of them have one, take the review whose latest question is the oldest. That way one unanswered review does not hold up the others.
 
 ## 2. Read what is being approved
 
@@ -52,7 +64,12 @@ When the user named no review and several are left, call `list_questions` with `
 
 ## 3. Close a question left over from an earlier run
 
-Call `list_questions` with `sessionId` `airops:<review_id>` and `status` `pending`. Call `cancel_question` for each one it returns, so the phone never shows two questions for one review. Do not use its answer, even if one arrived in the meantime.
+Call `list_questions` with `sessionId` `airops:<review_id>`, and look at the newest question first. If it has `requesterMayAnswer: false`:
+
+- `pending`: leave it open, report who it waits on, and stop.
+- `answered`: report the approvers' answer and stop, unless the user in this chat asks for this review again. The prompt of a scheduled run does not count as asking again.
+
+Otherwise call `cancel_question` for each `pending` question that does not have `requesterMayAnswer: false`, so the phone never shows two questions for one review. Do not use its answer, even if one arrived in the meantime.
 
 ## 4. Ask on the phone
 
@@ -68,9 +85,11 @@ Call `ask_user` with:
 - `sessionId`: `airops:<review_id>`
 - `openForMinutes`: `60`
 
-While the question is pending, keep calling `wait_for_answer` with the same `correlationId`. Follow `handoffAction` when present, otherwise `nextAction`. Wait up to an hour, or as long as the user asked. When you stop waiting for any reason, call `cancel_question`, so nobody answers a question that no run is reading. If it returns `cancelled: false` without a `handoffAction`, call `wait_for_answer` once with `timeoutMs` `1000`, and use the answer if there is one. Without an answer, say that the review is still open in AirOps.
+While the question is pending, keep calling `wait_for_answer` with the same `correlationId`. Follow `handoffAction` when present, otherwise `nextAction`. Wait up to an hour, or as long as the user asked. When you stop waiting for any reason, call `cancel_question`, except for a question with `requesterMayAnswer: false`, so nobody answers a question that no run is reading. If it returns `cancelled: false` without a `handoffAction`, call `wait_for_answer` once with `timeoutMs` `1000`, and use the answer if there is one. Without an answer, say that the review is still open in AirOps.
 
-Turn the answer into a decision:
+If any earlier reply for this question had `requesterMayAnswer: false`, submit nothing and ask nothing more. Report the answer and go to step 6.
+
+Otherwise turn the answer into a decision:
 
 - `Approve`: accept the review.
 - One of the review's own choices: submit that `selection`.

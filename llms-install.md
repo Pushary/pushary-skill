@@ -52,7 +52,7 @@ A Pushary API key in the format `pk_xxx.xxx`. Get one at https://pushary.com/sig
 1. Ask the user for their Pushary API key. Do not invent one and do not continue without it.
 
 2. Add the server to the MCP settings file for this client. For Cline that is
-   `cline_mcp_settings.json`; for Claude Code it is `~/.claude/settings.json`:
+   `cline_mcp_settings.json`:
 
 ```json
 {
@@ -67,7 +67,24 @@ A Pushary API key in the format `pk_xxx.xxx`. Get one at https://pushary.com/sig
 }
 ```
 
-Replace `pk_xxx.xxx` with the user's key.
+For Claude Code it is `~/.claude.json`, and the entry needs a `type`. Claude Code does
+not read MCP servers from `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "pushary": {
+      "type": "http",
+      "url": "https://pushary.com/api/mcp/mcp",
+      "headers": {
+        "Authorization": "Bearer pk_xxx.xxx"
+      }
+    }
+  }
+}
+```
+
+Keep the other entries already in the file. Replace `pk_xxx.xxx` with the user's key.
 
 3. Reload MCP servers. `tools/list` should return `send_notification`, `ask_user`,
    `wait_for_answer` and `cancel_question` among others.

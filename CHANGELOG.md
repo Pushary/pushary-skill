@@ -4,6 +4,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Claude Code plugin
 
+### 0.2.24
+
+- `pushary` skill 0.14.6, from 0.14.5: when Pushary says the account has no active plan, the agent passes the message on once and asks in the chat instead of retrying. A question only the approvers can answer stays with them. Setup lists every agent id, and the plan facts now say what the trial, Agent Pro, Team, the student plan and Claude Remote Control include. When you signed in to connect, the agent can keep a question open for up to 24 hours.
+
 ### 0.2.23
 
 - A failed call from the Agent tool also closes its phone question, the same as other failed tool calls.
@@ -78,6 +82,13 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 - `pushary-human-in-the-loop` skill 0.1.2, from 0.1.0: MCP calls wait at most 48 seconds and REST waits 55; an agent runs setup in the background and keeps it running while the phone pairs.
 
 ## Codex plugin
+
+### 0.1.27
+
+- `pushary` skill 0.14.6, from 0.14.5: when Pushary says the account has no active plan, the agent passes the message on once and asks in the chat instead of retrying. A question only the approvers can answer stays with them. Setup lists every agent id, and the plan facts now say what the trial, Agent Pro, Team, the student plan and Claude Remote Control include. When you signed in to connect, the agent can keep a question open for up to 24 hours.
+- `pushary-chatgpt` skill 0.3.8, from 0.3.7: when the user is away or the run is scheduled, the agent can keep a question open for up to 24 hours, and it checks `list_questions` before it asks again. When the `pushary` skill is also installed, the agent uses that one.
+- `pushary-cowork` skill 0.7.7, from 0.7.6: the same longer questions, and when Pushary says the account has no active plan, the agent passes the message on once and asks in the chat. When the `pushary` skill is also installed, the agent uses that one. Cowork plugin 0.2.12 carries it.
+- `airops-review-approval` and `peec-publish-approval` skills 0.1.1: when Pushary is missing, has no active plan or cannot reach your phone, the agent says why, offers setup once if it is missing, and publishes or submits nothing without your answer. Peec accepts a yes in the chat only when Pushary sent that question there.
 
 ### 0.1.26
 

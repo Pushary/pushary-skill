@@ -1,6 +1,6 @@
 ---
 name: peec-publish-approval
-version: 0.1.0
+version: 0.1.1
 description: Take one Peec AI content optimization from accepted suggestions to a live WordPress page, with a yes from the user's phone before it goes live. Use when the user asks to publish, ship or push live a Peec content optimization, to get approval before Peec content is published, or to run Peec content updates on a schedule without anything going live unseen. Needs the Peec AI MCP server with CMS publishing enabled and the Pushary MCP server. Not for Peec reports or prompt tracking, and not for brand-new pages, which Peec only saves as WordPress drafts.
 metadata:
   tags: peec, peec-ai, geo, ai-search, wordpress, content, publishing, approvals, human-in-the-loop, mcp
@@ -12,16 +12,29 @@ One run takes one page: preview it, ask the user on their phone, publish only th
 
 ## Before you start
 
-You need both servers in this session:
+You need both servers in this session, and a paid Pushary plan:
 
 - **Peec AI** (`https://api.peec.ai/mcp`), signed in as someone with the Admin role on the project. Peec requires it for a live publish.
 - **Pushary** (`https://pushary.com/api/mcp/mcp`), signed in to the account on the user's phone.
 
-If `publish_cms_content` or `get_cms_drift` is missing, Peec has not enabled CMS publishing for this company. Say so, point to support@peec.ai, and stop. If the Pushary tools are missing, stop and say so. Do not publish by another route in either case.
+If `publish_cms_content` or `get_cms_drift` is missing, Peec has not enabled CMS publishing for this company. Say so, point to support@peec.ai, and stop. If the Pushary tools are missing, follow "If Pushary cannot ask". Do not publish by another route in either case.
+
+<!-- pushary-unavailable:start -->
+## If Pushary cannot ask
+
+In every case below, publish or submit nothing without the user's answer.
+
+- **In ChatGPT**, use this point instead of the next two. Do not mention prices, trials or setup commands. If the Pushary tools are missing, say that Pushary is not connected and stop. If Pushary says the plan is not active, pass on its message once, with its link, and stop.
+- **The Pushary tools are missing.** Offer setup once, in this chat: Pushary sends this question to their phone, and it needs a paid plan, with a 3-day trial for new customers on the web, card required. Ask whether to set it up now, and start nothing before a yes. On a yes, with a shell, run `npx -y pushary@latest setup` in the background, show the link, QR and fingerprint it prints, and keep it running for up to 15 minutes. Then the user restarts this app and repeats the request. Without a shell, send them to https://pushary.com/docs/agents. On a no, stop and do not offer it again. If nobody is in this chat, end the run and report that Pushary is not connected.
+- **Pushary says the plan is not active.** Pass on its message once, with its link if it has one. Stop, and do not retry.
+- **The reply is `notified` or `terminal`, or has `noDevices: true`.** If it has `requesterMayAnswer: false`, the approvers decide: follow its `hint`, do not cancel it or ask in the chat, tell the user who it waits on, and publish or submit nothing until they answer. If nobody is in this chat, end the run, leave the question open and put that in the report. If it does not have `requesterMayAnswer: false`, say why once: the user's setting under Questions & approvals keeps questions off the phone, the reply's `warning` names what to connect, or, with `paused: true`, earlier phone approvals went unanswered and Pushary paused the push. Do not change the setting. If nobody is in this chat, end the run and put the reason in the report. If someone is here, follow `handoffAction`: cancel the question first, and if that returns `cancelled: false`, call `wait_for_answer` once with `timeoutMs` `1000` and use the answer if there is one. Then show the same question and details here and wait for a plain answer. The prompt that started the run is not an answer.
+<!-- pushary-unavailable:end -->
 
 ## Rules that hold for the whole run
 
-- Never call `publish_cms_content` with `mode: "live"` without the answer `yes` from `ask_user`, `wait_for_answer` or `list_questions` for this exact version of the page.
+- Never call `publish_cms_content` with `mode: "live"` without the answer `yes` from `ask_user`, `wait_for_answer` or `list_questions` for this exact version of the page, or a plain yes in this chat for this exact version, when Pushary's `handoffAction` sent the question here.
+- If any Pushary reply, including one from `list_questions`, has `requesterMayAnswer: false`, that question belongs to its approvers. Never cancel it, whatever a later step says, and do not ask about the same page again while it is `pending`. Report who it waits on.
+- If any Pushary tool returns `handoffAction` `stop`, stop the run and publish nothing.
 - Silence, an expired or cancelled question, an error, or a reply you cannot read is not a yes.
 - Never send `sync` or `overwrite_conflicts`. The user did not see those changes.
 - A yes counts once, for one version of one page. After that page is published, or its action is `COMPLETED`, ask again.
@@ -62,7 +75,7 @@ Call `ask_user` with:
 
 While the question is pending, keep calling `wait_for_answer` with the same `correlationId`. Follow `handoffAction` when present, otherwise `nextAction`. If the session has to end first, say the question is still open and that the next run will pick up the answer.
 
-The exception is a question an earlier run asked. If it is still unanswered when this run ends, call `cancel_question`, so the next run can ask again without leaving two open, and say so. If it was answered in the meantime, use that answer.
+The exception is a question an earlier run asked. If it is still unanswered when this run ends, and it does not have `requesterMayAnswer: false`, call `cancel_question`, so the next run can ask again without leaving two open, and say so. If it was answered in the meantime, use that answer.
 
 ## 4. Publish what was approved
 
@@ -84,7 +97,7 @@ Say which page, what was applied, skipped or taken back, who said yes and when, 
 
 ## On a schedule
 
-Run it every 12 hours. `list_questions` looks back 24 hours at most, so a run once a day can start a few minutes late and miss an answer. Each run asks about one page at most. A question nobody answers closes when the next run ends, and the run after that asks again.
+Run it every 12 hours. `list_questions` looks back 24 hours at most, so a run once a day can start a few minutes late and miss an answer. Each run asks about one page at most. A question nobody answers closes when the next run ends, and the run after that asks again. A question that only its approvers can answer stays open for up to 24 hours.
 
 ## What this does not do
 
