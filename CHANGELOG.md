@@ -79,6 +79,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.26
+
+- New `airops-review-approval` skill: asks on your phone about an AirOps Playbook waiting for Human Review and submits your decision. It is only used when you ask for that and the AirOps MCP server is connected.
+
 ### 0.1.25
 
 - New `peec-publish-approval` skill: asks on your phone before a Peec AI content update goes live on WordPress. It is only used when you ask for that and the Peec AI MCP server is connected.
