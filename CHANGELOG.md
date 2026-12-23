@@ -79,6 +79,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.25
+
+- New `peec-publish-approval` skill: asks on your phone before a Peec AI content update goes live on WordPress. It is only used when you ask for that and the Peec AI MCP server is connected.
+
 ### 0.1.24
 
 - `pushary-chatgpt` skill 0.3.7, from 0.3.6: while a question is pending, the agent says it is waiting and gives "check my Pushary answer" only for when it has stopped, then writes nothing between polls. Custom instructions that ask for Pushary count as asking to be reached on the phone.

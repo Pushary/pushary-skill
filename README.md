@@ -51,6 +51,7 @@ Claude Code is writing a fix when you step away. It needs to know which test to 
 | An enforced tool approval in the Vercel AI SDK | [Runnable AI SDK example](https://github.com/Pushary/pushary-ai-sdk/tree/main/examples) |
 | A LangGraph workflow that branches on a human decision | [Runnable LangGraph example](https://github.com/Pushary/pushary-langgraph/tree/main/examples) |
 | Another agent framework | [All Pushary integrations](https://github.com/Pushary) |
+| A yes on your phone before a Peec AI content update goes live on WordPress | The [`peec-publish-approval` skill](skills/peec-publish-approval/SKILL.md) |
 | When an agent should stop and ask a person, and how to add that step in any framework | The [`pushary-human-in-the-loop` skill](skills/pushary-human-in-the-loop/SKILL.md) |
 
 The skill and adapters are MIT-licensed. Hosted phone delivery requires a Pushary
@@ -210,7 +211,7 @@ Claude Code users can alternatively install this repository as a plugin:
 /plugin install pushary
 ```
 
-The plugin carries the `pushary` and `pushary-human-in-the-loop` skills. The Hermes, ChatGPT and Cowork skills in `skills/` are for those hosts.
+The plugin carries the `pushary` and `pushary-human-in-the-loop` skills. The Hermes, ChatGPT and Cowork skills in `skills/` are for those hosts. The Codex plugin includes `peec-publish-approval`. Everywhere else, install it by name: `npx skills add Pushary/pushary-skill --skill peec-publish-approval`.
 
 The plugin's MCP server sends `PUSHARY_API_KEY` from the environment Claude Code starts in. Claude Code opened from the Dock, an IDE or another app does not read your shell profile, so the Pushary tools are missing and `/mcp` shows "Server rejected the configured Authorization header (HTTP 401)". Put the key in the `env` block of `~/.claude/settings.json`, which Claude Code reads however it is started:
 
