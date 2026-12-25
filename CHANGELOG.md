@@ -83,6 +83,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.28
+
+- New `pushary-phone-calls` skill: say "call me if you get stuck" and the agent turns calls on with you, asks a question that makes sense read aloud, and waits for your spoken answer. It promises a call only when Pushary has planned one, and it never agrees to calls for you.
+
 ### 0.1.27
 
 - `pushary` skill 0.14.6, from 0.14.5: when Pushary says the account has no active plan, the agent passes the message on once and asks in the chat instead of retrying. A question only the approvers can answer stays with them. Setup lists every agent id, and the plan facts now say what the trial, Agent Pro, Team, the student plan and Claude Remote Control include. When you signed in to connect, the agent can keep a question open for up to 24 hours.
