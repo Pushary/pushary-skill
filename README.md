@@ -255,7 +255,7 @@ For Cowork, the existing [Pushary for Cowork plugin](https://github.com/Pushary/
 
 Both bundles use the public OAuth connector and the same shared skill. Connect Pushary from the plugin's **Connectors** tab in Chat or Cowork, or `/mcp` in Claude Code, and sign in with the same Pushary account used by your phone or Mac. No CLI or API key is needed for either bundle.
 
-If the connector is missing, add `https://pushary.com/api/mcp/mcp` under **Customize > Connectors > Add custom connector** and leave the OAuth Client ID and Secret fields empty. Enable Pushary in the conversation, ask one harmless test question, and verify your answer returns to Claude.
+If the connector is missing, open [Pushary in the Claude directory](https://claude.ai/directory/pushary) and choose **Connect**. To add it by hand, open **Plugins** in Claude, or **Customize > Connectors** if your sidebar shows **Customize**. Choose **Add**, then **Add custom connector**, paste `https://pushary.com/api/mcp/mcp` and leave the OAuth Client ID and Secret fields empty. Enable Pushary in the conversation, ask one harmless test question, and verify your answer returns to Claude.
 
 These bundles provide questions and notifications and install no native permission hooks. For Claude Code approval hooks, use the Claude Code setup above. Choose one installation path per app to avoid duplicate Pushary connectors. [Full Claude guide](https://pushary.com/docs/agents/guides/claude-desktop).
 

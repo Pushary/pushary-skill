@@ -83,6 +83,11 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.29
+
+- `pushary-chatgpt` skill 0.3.9, from 0.3.8: when no phone can be reached, the agent tells the user to open the Pushary app, sign in with the same account and turn on notifications. The download link is for people who do not have the app yet.
+- `pushary-cowork` skill 0.7.8, from 0.7.7: setup starts from Pushary in the Claude directory, and a missing connector is turned on with + in the message box. Cowork plugin 0.2.13 carries it.
+
 ### 0.1.28
 
 - New `pushary-phone-calls` skill: say "call me if you get stuck" and the agent turns calls on with you, asks a question that makes sense read aloud, and waits for your spoken answer. It promises a call only when Pushary has planned one, and it never agrees to calls for you.

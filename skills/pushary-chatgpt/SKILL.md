@@ -1,6 +1,6 @@
 ---
 name: pushary-chatgpt
-version: 0.3.8
+version: 0.3.9
 description: Reach the user on their phone through Pushary while ChatGPT or Codex works on a task. Use it to get a plan approved before starting, to ask before a step the user has not approved, and to send one summary when the work is done or fails. Use for requests such as get my approval on my phone first, ask me on my phone before anything you can't undo, I'm stepping away, ping me when it's done, send me a summary, or remind me later. Honor approvals the user already gave and follow the server's delivery policy. When the pushary skill is also installed, use that one.
 metadata:
   tags: planning, approvals, human-in-the-loop, notifications, push, chatgpt, codex
@@ -99,9 +99,9 @@ Delivery is the user's setting, not yours: `push_first` (When away) still sends 
 
 ## When Pushary cannot reach the user
 
-- **Pushary refuses the connection because the account has no site yet.** Pass that message to the user exactly as it is, with its link. Wait until they say setup is finished. Do not call Pushary again before then. When they do, send one harmless test question first, then carry on with what they asked. If it reaches no device or stays pending, tell them to install the Pushary phone app and sign in with the same account; a pending question waits there.
+- **Pushary refuses the connection because the account is not set up yet.** Pass that message to the user exactly as it is, with its link. Wait until they say setup is finished. Do not call Pushary again before then. When they do, send one harmless test question first, then carry on with what they asked. If it reaches no device or stays pending, tell them to open the Pushary app on their phone, sign in with the same account and turn on notifications; a pending question waits there.
 - **Pushary refuses because the account is a viewer.** Pass the message as it is. A workspace owner or admin has to change the role.
-- **The result has `noDevices: true`, or says no phone received it.** If it said `requesterMayAnswer: false`, the route's approvers decide it: follow its `hint`, never cancel it or ask in chat, do not show its `answerUrl`, and tell the user it waits on the approvers and whether the reply says no approver was notified. Otherwise, tell the user to install the Pushary phone app from https://pushary.com/download and sign in with the same Pushary account this chat is connected to. Follow `handoffAction`, or `nextAction` when there is none. Undelivered is not permission to take the step.
+- **The result has `noDevices: true`, or says no phone received it.** If it said `requesterMayAnswer: false`, the route's approvers decide it: follow its `hint`, never cancel it or ask in chat, do not show its `answerUrl`, and tell the user it waits on the approvers and whether the reply says no approver was notified. Otherwise, tell the user to open the Pushary app on their phone, sign in with the same Pushary account this chat is connected to, and turn on notifications; if they do not have the app yet, it is at https://pushary.com/download. Follow `handoffAction`, or `nextAction` when there is none. Undelivered is not permission to take the step.
 - **Pushary says the plan is not active.** Nothing was sent and nothing was approved. Tell the user that once, with the link in Pushary's message (https://pushary.com/docs/pricing-and-limits), which only describes the plans. Then carry on in this chat, and do not call Pushary again in this conversation unless they say the plan is active.
 - **Pushary says to answer or cancel an existing question first.** Wait for the open question before asking another. If a reply said `requesterMayAnswer: false` for it, never cancel it: tell the user the new question waits until that one is answered or closed. Otherwise you may cancel it first if it is no longer needed.
 
