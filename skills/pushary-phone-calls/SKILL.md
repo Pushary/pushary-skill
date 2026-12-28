@@ -87,16 +87,19 @@ What the call reads out depends on how you ask:
 | A choice | `type: "select"` with `options` | Your question and the options |
 | A yes or no | `type: "confirm"` | Your question |
 | Their own words | `type: "input"` | Your question |
-| Approval of one exact command | `type: "confirm"` with `toolName`, `toolTarget` and the whole command in `actionBody` | The command, not your question and not `context` |
+| Approval of one exact command | `type: "confirm"` with `toolName`, `toolTarget` and the whole command in `actionBody` | The command, then your question if it has at most 30 words and 220 characters. Never `context` |
 
-**A command you want approved has to say what it does.** `npm run cleanup` tells nobody that it drops a table, and neither will the call. They would hear "run npm run cleanup" and could say yes.
+**A command you want approved has to say what it does.** `npm run cleanup` tells nobody that it drops a table. The call reads your question after the command, but as your words, which Pushary hasn't checked.
 
+- Put what the command changes in the question, in at most 30 words and 220 characters: "This drops the customer list. Run it?" With a longer question, the call only says that you wrote more.
+- Don't start that question with "Allow" or "Approve". Pushary takes such a question for a tool's own request and may read only the command.
 - Ask approval for the command that shows it, such as `psql -c 'DROP TABLE legacy_users'`.
-- If there's no such command, as with a migration, first ask a plain yes or no question, without `toolName`, that says what will happen. The call reads that one in full. Then ask approval for the exact command as usual. If a teammate approves that one, tell the user that the teammate hears only the command.
+- If there's no such command, as with a migration, first ask a plain yes or no question, without `toolName`, that says what will happen. The call reads that one in full. Then ask approval for the exact command as usual. If a teammate approves that one, tell the user that the teammate hears the command and that question, not what you asked first.
 - Keep the command to one line of 12 words at most. A longer one isn't read out. The call only names the programs in it, and the person can still say yes. If it can't be that short, ask the plain question first. Never shorten the text in `actionBody` or move the command into a script to make it fit, because then they don't hear what it does, and the call may not warn them.
 - Run exactly the command they approved. If it changes, ask again.
+- If a Pushary hook already asks before commands in this session, don't ask first. Run the command and let the hook ask. A yes to your own question doesn't answer the hook, so asking first can ring them twice for one command.
 
-Leave `toolName` and commands out of `select` and `input` questions. With them, those questions may never ring. On a yes or no question, a risky command in `actionBody` makes the call read the command instead of your question.
+Leave `toolName` and commands out of `select` and `input` questions. With them, those questions may never ring. On a yes or no question, a risky command in `actionBody` makes the call read the command before your question.
 
 ## Read the reply
 
