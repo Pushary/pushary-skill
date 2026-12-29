@@ -83,6 +83,10 @@ Two plugins ship from this directory, each with its own version: the Claude Code
 
 ## Codex plugin
 
+### 0.1.30
+
+- `pushary-phone-calls` skill 0.1.1, from 0.1.0: when a call is about one exact command, it reads the command and then the agent's own question, if that has at most 30 words and 220 characters, so the agent puts what the command changes in the question. When a Pushary hook already asks before commands, the agent does not ask first, so one command does not ring you twice. A choice with a recommended option rings only once by default. A missed call can pass on that option only if you turned that on and the agent said the question can go on without you. The skill says which OpenCode approvals end too soon for a call: those from a Pushary CLI older than 1.9.406.
+
 ### 0.1.29
 
 - `pushary-chatgpt` skill 0.3.9, from 0.3.8: when no phone can be reached, the agent tells the user to open the Pushary app, sign in with the same account and turn on notifications. The download link is for people who do not have the app yet.

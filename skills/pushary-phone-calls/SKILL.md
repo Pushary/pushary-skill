@@ -1,6 +1,6 @@
 ---
 name: pushary-phone-calls
-version: 0.1.0
+version: 0.1.1
 description: Get a phone call when your AI agent is waiting for you and you missed the push notification. Use when the user says "call me if you get stuck", "phone me when you need approval" or "ring me if I don't answer", asks whether an AI agent can call their phone, wants to turn Pushary calls on or off or change when they ring, or asks why the phone did not ring. Covers turning calls on from the terminal, asking a question that still makes sense read aloud, waiting for the spoken answer, and saying honestly when no call is coming. Works with Claude Code, Codex, Gemini CLI, Hermes, Cline and other agents Pushary can call for. Needs the Pushary MCP server and a paid Pushary plan. Not for ringing a number you pick, for sales or support calls, or for building a voice agent.
 metadata:
   hermes:
@@ -119,7 +119,8 @@ What comes back:
 
 - **A clear answer to a plain question** is saved straight away. Before a yes to a command that changes something counts, Pushary reads the step back and asks again.
 - **"No, run the tests first"** to a command arrives as a no, with their words in `note`. Do what the note says. A yes or no question wants a plain yes or no, so when you'd rather have their own words, ask with `type: "input"`.
-- **A missed call isn't a yes.** By default Pushary rings up to twice more, a minute apart, while you're still waiting. After that, keep waiting, or stop and say what's waiting for them.
+- **A missed call isn't a yes.** By default Pushary rings up to twice more, a minute apart, while you're still waiting. A `select` question with an option marked "(Recommended)" or "(Safe)" rings only once by default. After that, keep waiting, or stop and say what's waiting for them.
+- **Your recommended option, with a `note` that nobody chose it**, comes back after a missed call only if the user turned that on and you set `recommendedIsSafeDefault: true` on the `select` question. Set it only when you'd go on with that option if they can't be reached, because either choice is harmless and easy to undo. Never set it for an approval, for agreement to a plan, or for anything that deploys, deletes, changes shared data, spends money or reaches other people.
 - **A question asked by signing in or with a connector key** closes 10 minutes after it's sent. So when the user is away or the run is scheduled, pass `openForMinutes` (1 to 1440) and keep the `correlationId`. On a later run, check `list_questions` before you ask again. Pushary still rings only in the first 10 minutes.
 
 ## Why the phone didn't ring
@@ -136,7 +137,7 @@ What comes back:
 | They declined a call | Pushary leaves them alone for 10 minutes. So should you |
 | The question was too long, or asked several things | Ask one shorter question next time |
 | They were at their Mac, and the push waited there | Keep waiting. A call can still follow once the push reaches their phone |
-| The agent stops waiting before a call could finish | Approvals in Cursor, VS Code and OpenCode end too soon for a call |
+| The agent stops waiting before a call could finish | Approvals in Cursor and VS Code end too soon for a call. So do approvals in OpenCode when its Pushary plugin is from a CLI older than 1.9.406 |
 | Pushary doesn't call for this agent yet | The push still arrives. Don't promise a call |
 
 Pushary calls for Claude Code, Codex, Gemini CLI, Antigravity CLI, Grok Build, fx, Hermes, Claude Chat, ChatGPT, ChatGPT Dots, Claude Cowork, Cline, Lovable and Grok Bot. For a plain question it can call for more agents than these, so go by the reply: with `phoneCall`, a call is planned, whatever this list says. The current list, the countries and the languages are at https://pushary.com/docs/agents/phone-calls.
