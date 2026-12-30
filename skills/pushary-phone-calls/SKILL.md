@@ -140,7 +140,7 @@ What comes back:
 | The agent stops waiting before a call could finish | Approvals in Cursor and VS Code end too soon for a call. So do approvals in OpenCode when its Pushary plugin is from a CLI older than 1.9.406 |
 | Pushary doesn't call for this agent yet | The push still arrives. Don't promise a call |
 
-Pushary calls for Claude Code, Codex, Gemini CLI, Antigravity CLI, Grok Build, fx, Hermes, Claude Chat, ChatGPT, ChatGPT Dots, Claude Cowork, Cline, Lovable and Grok Bot. For a plain question it can call for more agents than these, so go by the reply: with `phoneCall`, a call is planned, whatever this list says. The current list, the countries and the languages are at https://pushary.com/docs/agents/phone-calls.
+Pushary calls for Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI, Grok Build, fx, Hermes, Claude Chat, ChatGPT, ChatGPT Dots, Claude Cowork, Cline, Lovable and Grok Bot. For a plain question it can call for more agents than these, so go by the reply: with `phoneCall`, a call is planned, whatever this list says. The current list, the countries and the languages are at https://pushary.com/docs/agents/phone-calls.
 
 ## The user can call, too
 
