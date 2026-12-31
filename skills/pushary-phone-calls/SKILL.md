@@ -1,6 +1,6 @@
 ---
 name: pushary-phone-calls
-version: 0.1.1
+version: 0.1.2
 description: Get a phone call when your AI agent is waiting for you and you missed the push notification. Use when the user says "call me if you get stuck", "phone me when you need approval" or "ring me if I don't answer", asks whether an AI agent can call their phone, wants to turn Pushary calls on or off or change when they ring, or asks why the phone did not ring. Covers turning calls on from the terminal, asking a question that still makes sense read aloud, waiting for the spoken answer, and saying honestly when no call is coming. Works with Claude Code, Codex, Gemini CLI, Hermes, Cline and other agents Pushary can call for. Needs the Pushary MCP server and a paid Pushary plan. Not for ringing a number you pick, for sales or support calls, or for building a voice agent.
 metadata:
   hermes:
